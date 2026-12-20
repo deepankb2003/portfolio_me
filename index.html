@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Deepan Kumar Behera - B.Tech IT, IIIT Bhubaneswar. Agentic AI and time-series ML projects.">
+</head>
+<body>
+<title>Deepan Kumar Behera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  --ground:#F2F3EF; --surface:#FFFFFF; --ink:#141A17; --muted:#5B635E; --line:#D9DCD4;
+  --accent:#2B45E0; --accent-soft:#E3E7FF; --amber:#C77A0E; --amber-soft:#FBEBD2;
+  --crit:#C62F2F; --ok:#1F8A4C;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0F1215; --surface:#171B20; --ink:#E9ECE7; --muted:#9AA29D; --line:#2A3037;
+    --accent:#8394FF; --accent-soft:#1E2550; --amber:#F2AE4B; --amber-soft:#3A2A12;
+    --crit:#FF6B6B; --ok:#4FD18B;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0F1215; --surface:#171B20; --ink:#E9ECE7; --muted:#9AA29D; --line:#2A3037;
+  --accent:#8394FF; --accent-soft:#1E2550; --amber:#F2AE4B; --amber-soft:#3A2A12;
+  --crit:#FF6B6B; --ok:#4FD18B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--ground) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav ul a{display:block;padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);transition:color .2s,background .2s}
+.nav ul a:hover{color:var(--ink);background:var(--surface)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font:600 13px var(--mono);cursor:pointer}
+@media (max-width:720px){
+  .menu-btn{display:block}
+  .nav ul{position:absolute;top:60px;left:0;right:0;flex-direction:column;background:var(--ground);border-bottom:1px solid var(--line);padding:8px 16px 16px}
+  .nav ul[data-open="false"]{display:none}
+  .nav ul a{padding:12px}
+}
+
+/* hero */
+.hero{padding-block:clamp(48px,9vw,110px) 24px}
+.hero .status{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px}
+.hero .status i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(46px,9.5vw,118px);font-weight:800;letter-spacing:-.045em;margin-top:22px}
+.hero h1 .l2{display:block;color:var(--muted);font-weight:400}
+.hero h1 .l2 em{font-style:normal;color:var(--accent);font-weight:800}
+.hero .lede{max-width:60ch;font-size:clamp(17px,2vw,20px);color:var(--muted);margin-top:24px}
+.hero .lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+
+.tape{margin-top:clamp(40px,7vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.tape canvas{display:block;width:100%;height:clamp(120px,18vw,190px)}
+.tape .cap{position:absolute;left:0;top:10px;display:flex;gap:16px;flex-wrap:wrap}
+.tape .cap span{font:500 11px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tape .cap b{color:var(--amber)}
+.tape .cap .r{color:var(--muted)}
+
+/* sections */
+section{padding-block:clamp(64px,10vw,120px)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,5.5vw,60px);font-weight:800;letter-spacing:-.035em}
+.sec-head p{color:var(--muted);max-width:52ch}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr}}
+
+/* project */
+.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:start;padding-block:48px;border-top:1px solid var(--line)}
+.project + .project{margin-top:24px}
+.project.flip .vis{order:-1}
+@media (max-width:900px){.project{grid-template-columns:1fr}.project.flip .vis{order:0}}
+.project .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.tag.blue{background:var(--accent-soft);color:var(--accent)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.project h3{font-size:clamp(30px,4.2vw,46px);font-weight:800;letter-spacing:-.03em;margin-top:16px}
+.project h3 small{display:block;font-family:var(--body);font-size:16px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:10px;line-height:1.4}
+.psi{display:grid;gap:18px;margin-top:28px}
+.psi div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px}
+.psi .label{padding-top:3px}
+.psi p{max-width:58ch}
+@media (max-width:480px){.psi div{grid-template-columns:1fr;gap:2px}}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.stack span{font:500 12px var(--mono);border:1px solid var(--line);padding:4px 9px;border-radius:8px;color:var(--muted);background:var(--surface)}
+
+/* PR review mock */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 48px -28px rgba(0,0,0,.25)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);font:500 13px var(--mono);flex-wrap:wrap}
+.panel-top .pr{color:var(--ink)} .panel-top .pr b{color:var(--accent)}
+.panel-top .sample{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.agents{list-style:none;margin:0;padding:6px 0}
+.agents li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 18px;font-size:14px}
+.agents li + li{border-top:1px dashed var(--line)}
+.agents .dot{width:10px;height:10px;border-radius:50%;background:var(--line);justify-self:center;transition:background .3s}
+.agents li[data-s="ok"] .dot{background:var(--ok)}
+.agents li[data-s="warn"] .dot{background:var(--amber)}
+.agents li[data-s="crit"] .dot{background:var(--crit)}
+.agents .nm b{font-weight:600} .agents .nm span{display:block;font:400 12px var(--mono);color:var(--muted)}
+.agents .res{font:600 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.agents li[data-s="crit"] .res{color:var(--crit)}
+.agents li[data-s="warn"] .res{color:var(--amber)}
+.agents li[data-s="ok"] .res{color:var(--ok)}
+.finding{margin:0 18px 18px;border:1px solid color-mix(in srgb,var(--crit) 40%,var(--line));border-radius:10px;overflow:hidden}
+.finding .fh{font:600 12px var(--mono);padding:8px 12px;background:color-mix(in srgb,var(--crit) 10%,var(--surface));color:var(--crit)}
+.finding pre{margin:0;padding:12px;font:13px/1.6 var(--mono);overflow-x:auto;color:var(--ink)}
+.finding .del{color:var(--crit)} .finding .add{color:var(--ok)}
+
+/* vol pipeline */
+.pipe{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 24px 48px -28px rgba(0,0,0,.25)}
+.pipe canvas{display:block;width:100%;height:210px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font:500 12px var(--mono);color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+.steps div b{display:block;font:600 11px var(--mono);color:var(--amber);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+@media (max-width:520px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
+.edu article{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:6px}
+.edu article.main{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.edu article.main .label,.edu article.main .where{color:color-mix(in srgb,var(--ground) 70%,transparent)}
+.edu h3{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.edu .where{color:var(--muted);font-size:15px}
+.edu .score{margin-top:auto;padding-top:22px;display:flex;align-items:baseline;gap:8px}
+.edu .score strong{font-family:var(--display);font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.edu .score span{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--line)}
+.skills div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.skills h3{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.skills ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px;font-weight:500}
+
+/* beyond */
+.beyond{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:56px}
+@media (max-width:720px){.beyond{grid-template-columns:1fr}}
+.beyond article{border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.beyond h3{font-size:20px;font-weight:600;margin-top:8px}
+.beyond p{color:var(--muted);margin-top:6px}
+
+/* contact */
+.contact{background:var(--ink);color:var(--ground);border-radius:24px;padding:clamp(32px,6vw,72px)}
+.contact h2{font-size:clamp(36px,7vw,84px);font-weight:800;letter-spacing:-.045em}
+.contact h2 em{font-style:normal;color:var(--accent)}
+.contact p{color:color-mix(in srgb,var(--ground) 70%,transparent);max-width:52ch;margin-top:18px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:32px}
+.mail code{font:600 clamp(15px,2.4vw,22px) var(--mono);user-select:all;word-break:break-all}
+.contact .btn{background:transparent;color:var(--ground);border-color:color-mix(in srgb,var(--ground) 30%,transparent)}
+.contact .btn:hover{border-color:var(--ground)}
+.contact .btn.primary{background:var(--ground);color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+footer{padding-block:32px 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* motion */
+.rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(14px);opacity:.001}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">DKB<span>.</span></a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul id="nav-links" data-open="false">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="status rise"><i></i>B.Tech IT · IIIT Bhubaneswar · Class of 2027</span>
+    <h1 class="rise d1">Deepan Kumar Behera
+      <span class="l2">I build <em>agents</em> that review code and <em>models</em> that read markets.</span>
+    </h1>
+    <p class="lede rise d2">ML engineer in the making from Rourkela, Odisha. I work across <b>agentic AI</b>, where LangGraph pipelines catch bugs before they merge, and <b>time-series deep learning</b>, where LSTMs and Transformers forecast volatility across market regimes.</p>
+    <div class="cta rise d3">
+      <a class="btn primary" href="#work">See my projects →</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true">
+    <canvas id="tape"></canvas>
+    <div class="wrap cap"><span><b>σ</b> simulated GARCH(1,1) volatility</span><span class="r">ω=0.02 · α=0.09 · β=0.89</span></div>
+  </div>
+</header>
+
+<main>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Two end-to-end builds, from problem framing to a working system. One ships code review into GitHub. The other stress-tests forecasting models against real market crashes.</p>
+    </div>
+
+    <article class="project">
+      <div>
+        <div class="meta"><span class="tag blue">Agentic AI</span><span class="label">2026 · Live</span></div>
+        <h3>Code To Guard AI<small>Automated pull-request review and static analysis platform</small></h3>
+        <div class="psi">
+          <div><span class="label">Problem</span><p>Manual code review is slow and inconsistent. Security flaws, dead code, missing tests, undocumented functions and silently breaking API changes slip through on busy repositories.</p></div>
+          <div><span class="label">Build</span><p>A GitHub webhook bot that fans every pull request out to <b>7 parallel LangGraph agents</b>. They combine static analysis (Bandit, Semgrep, mypy, ruff, vulture, AST signature diffing) with a RAG-grounded LLM reviewer (ChromaDB + Hugging Face). A FastAPI backend and a live dashboard sit on top.</p></div>
+          <div><span class="label">Impact</span><p>Validated on real repositories including <b>LangChain</b> and <b>React</b>. It surfaced a real <b>command-injection vulnerability</b> and dozens of dead-code and type findings. Deployed with a public dashboard.</p></div>
+        </div>
+        <div class="stack"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>PostgreSQL</span><span>Docker</span><span>ChromaDB</span><span>Hugging Face</span><span>GitHub API</span><span>Bandit</span><span>Semgrep</span><span>mypy</span></div>
+      </div>
+      <div class="vis">
+        <div class="panel">
+          <div class="panel-top"><span class="pr">PR <b>#482</b> · 7 agents running</span><span class="sample">Sample review</span></div>
+          <ul class="agents" id="agents">
+            <li data-s="run" data-to="crit"><span class="dot"></span><span class="nm"><b>Security</b><span>bandit · semgrep</span></span><span class="res">1 critical</span></li>
+            <li data-s="run" data-to="warn"><span class="dot"></span><span class="nm"><b>Type safety</b><span>mypy</span></span><span class="res">4 issues</span></li>
+            <li data-s="run" data-to="ok"><span class="dot"></span><span class="nm"><b>Lint &amp; style</b><span>ruff</span></span><span class="res">pass</span></li>
+            <li data-s="run" data-to="warn"><span class="dot"></span><span class="nm"><b>Dead code</b><span>vulture</span></span><span class="res">6 unused</span></li>
+            <li data-s="run" data-to="ok"><span class="dot"></span><span class="nm"><b>API contract</b><span>AST signature diff</span></span><span class="res">no breaks</span></li>
+            <li data-s="run" data-to="warn"><span class="dot"></span><span class="nm"><b>Tests &amp; docs</b><span>coverage · docstrings</span></span><span class="res">2 missing</span></li>
+            <li data-s="run" data-to="ok"><span class="dot"></span><span class="nm"><b>LLM reviewer</b><span>RAG · ChromaDB</span></span><span class="res">3 notes</span></li>
+          </ul>
+          <div class="finding">
+            <div class="fh">B602 · shell=True with user input</div>
+<pre><span class="del">- subprocess.run(f"git log {branch}", shell=True)</span>
+<span class="add">+ subprocess.run(["git", "log", branch], check=True)</span></pre>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div>
+        <div class="meta"><span class="tag amber">Deep learning · Finance</span><span class="label">2025 – 2026</span></div>
+        <h3>Volatility Forecasting<small>LSTM and Transformer vs. GARCH(1,1) on SPY, NVDA and BTC-USD</small></h3>
+        <div class="psi">
+          <div><span class="label">Problem</span><p>Volatility clusters and shifts between calm and high-stress regimes, which makes reliable next-day forecasting hard.</p></div>
+          <div><span class="label">Build</span><p>An end-to-end pipeline comparing <b>GARCH, LSTM and Transformer</b> models, with chronological windowing, walk-forward backtesting, QLIKE / MSE / Mincer–Zarnowitz R² evaluation, forecast plots and volatility-targeting position sizing.</p></div>
+          <div><span class="label">Impact</span><p>The <b>Transformer</b> had the strongest QLIKE across all three assets. <b>GARCH</b> held up on SPY volatility-MSE and MZ R². Regime analysis showed how each model behaved through COVID, calm markets and the 2022 rate-hike cycle.</p></div>
+        </div>
+        <div class="stack"><span>Python</span><span>PyTorch</span><span>LSTM</span><span>Transformer</span><span>GARCH(1,1)</span><span>NumPy</span><span>Pandas</span><span>SciPy</span></div>
+      </div>
+      <div class="vis">
+        <div class="pipe">
+          <div class="label">Regime-based evaluation · illustrative</div>
+          <canvas id="regime" aria-label="Illustrative chart of realized volatility with model forecasts across COVID, calm and rate-hike regimes"></canvas>
+          <div class="legend">
+            <span><i style="background:var(--muted)"></i>Realized σ</span>
+            <span><i style="background:var(--amber)"></i>Transformer</span>
+            <span><i style="background:var(--accent)"></i>GARCH</span>
+          </div>
+          <div class="steps">
+            <div><b>Data</b>SPY · NVDA · BTC</div>
+            <div><b>Window</b>Chronological</div>
+            <div><b>Models</b>GARCH · LSTM · TF</div>
+            <div><b>Backtest</b>Walk-forward</div>
+            <div><b>Score</b>QLIKE · MSE · MZ R²</div>
+            <div><b>Trade</b>Vol-target sizing</div>
+          </div>
+          <p class="note">Curves are a stylized sketch of the evaluation, not the project's actual forecasts.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="education" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <p>An engineering degree in Information Technology, built on a strong school record in Bhubaneswar and Rourkela.</p>
+    </div>
+    <div class="edu">
+      <article class="main">
+        <span class="label">2023 – 2027</span>
+        <h3>B.Tech, Information Technology</h3>
+        <span class="where">International Institute of Information Technology, Bhubaneswar</span>
+        <div class="score"><strong>7.68</strong><span>CGPA</span></div>
+      </article>
+      <article>
+        <span class="label">Class XII · CBSE</span>
+        <h3>Senior Secondary</h3>
+        <span class="where">Doon International School, Bhubaneswar</span>
+        <div class="score"><strong>81.6%</strong></div>
+      </article>
+      <article>
+        <span class="label">Class X · ICSE</span>
+        <h3>Secondary</h3>
+        <span class="where">Ispat English Medium School, Rourkela</span>
+        <div class="score"><strong>94.2%</strong></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Toolkit</h2>
+      <p>What I reach for, from low-level languages to agent orchestration.</p>
+    </div>
+    <div class="skills">
+      <div><h3>Languages</h3><ul><li>Python</li><li>C++</li><li>C</li></ul></div>
+      <div><h3>Machine learning</h3><ul><li>PyTorch</li><li>LSTM</li><li>Transformers</li><li>GARCH</li><li>Time-series forecasting</li><li>SHAP / XAI</li><li>Scikit-learn</li><li>NumPy</li><li>Pandas</li></ul></div>
+      <div><h3>LLM &amp; agentic AI</h3><ul><li>LangGraph</li><li>LangChain</li><li>RAG pipelines</li><li>Prompt engineering</li></ul></div>
+      <div><h3>Backend &amp; APIs</h3><ul><li>FastAPI</li><li>REST APIs</li><li>Streamlit</li><li>Docker</li></ul></div>
+      <div><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQL</li><li>ChromaDB</li></ul></div>
+    </div>
+    <div class="beyond">
+      <article><span class="label">Sports Society · IIIT BBSR</span><h3>Management team</h3><p>Organised the inter-college sports tournament at our college.</p></article>
+      <article><span class="label">TARS Robotics Society · IIIT BBSR</span><h3>Line Follower event</h3><p>Organised the Line Follower robotics event at Advaita, the college fest.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <span class="label" style="color:inherit;opacity:.6">Open to internships · ML / AI engineering</span>
+      <h2 style="margin-top:14px">Let's build something <em>that ships.</em></h2>
+      <p>I'm looking for roles where I can work on agentic systems, applied ML or forecasting. The fastest way to reach me is email.</p>
+      <div class="mail">
+        <code id="email">deepankbehera24@gmail.com</code>
+        <button class="btn primary" id="copy-btn" type="button">Copy email</button>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://github.com/deepankb2003" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <footer><span>© 2026 Deepan Kumar Behera</span><span>Rourkela, Odisha, India</span></footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  // mobile menu
+  const btn=document.getElementById('menu-btn'), ul=document.getElementById('nav-links');
+  btn.addEventListener('click',()=>{const o=ul.dataset.open==='true';ul.dataset.open=String(!o);btn.setAttribute('aria-expanded',String(!o));});
+  ul.addEventListener('click',e=>{if(e.target.tagName==='A'){ul.dataset.open='false';btn.setAttribute('aria-expanded','false');}});
+
+  // copy email
+  const cb=document.getElementById('copy-btn');
+  cb.addEventListener('click',()=>{
+    const t=document.getElementById('email').textContent;
+    const done=()=>{cb.textContent='Copied';setTimeout(()=>cb.textContent='Copy email',1800);};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));const s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='Selected, press Ctrl+C';};
+    try{navigator.clipboard.writeText(t).then(done,fallback);}catch(e){fallback();}
+  });
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  // seeded RNG
+  function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}}
+  function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+  // hero: simulated GARCH(1,1)
+  const N=260, r=rng(7), ret=[], sig=[];
+  let s2=0.2;
+  for(let i=0;i<N;i++){
+    const shock=(i>150&&i<160)?2.2:1;
+    const e=Math.sqrt(s2)*gauss(r)*shock;
+    ret.push(e); sig.push(Math.sqrt(s2));
+    s2=0.02+0.09*e*e+0.89*s2;
+  }
+  const tape=document.getElementById('tape');
+  let prog=reduce?1:0;
+  function drawTape(){
+    const dpr=devicePixelRatio||1, w=tape.clientWidth, h=tape.clientHeight;
+    tape.width=w*dpr; tape.height=h*dpr;
+    const c=tape.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+    const maxR=Math.max(...ret.map(Math.abs)), maxS=Math.max(...sig);
+    const mid=h*0.62, bw=w/N, n=Math.floor(N*prog);
+    c.fillStyle=css('--line');
+    for(let i=0;i<n;i++){const bh=Math.abs(ret[i])/maxR*h*0.32;c.fillRect(i*bw,ret[i]>0?mid-bh:mid,Math.max(1,bw-1),bh);}
+    c.beginPath();
+    for(let i=0;i<n;i++){const x=i*bw+bw/2,y=h*0.92-sig[i]/maxS*h*0.72;i?c.lineTo(x,y):c.moveTo(x,y);}
+    c.strokeStyle=css('--amber'); c.lineWidth=2; c.lineJoin='round'; c.stroke();
+    if(n>0){const i=n-1,x=i*bw+bw/2,y=h*0.92-sig[i]/maxS*h*0.72;c.fillStyle=css('--amber');c.beginPath();c.arc(x,y,4,0,7);c.fill();}
+  }
+  function animTape(t0){return function f(t){prog=Math.min(1,(t-t0)/2200);drawTape();if(prog<1)requestAnimationFrame(f);};}
+  if(reduce)drawTape();else requestAnimationFrame(t=>requestAnimationFrame(animTape(t)));
+
+  // regime chart (illustrative)
+  const rc=document.getElementById('regime'), M=180, r2=rng(42), real=[], tf=[], ga=[];
+  let v=1;
+  for(let i=0;i<M;i++){
+    const tgt=i<45?(i<12?1:i<25?4.2:2.2):i<110?0.9:2.1;
+    v+= (tgt-v)*0.12 + gauss(r2)*0.18*tgt;
+    v=Math.max(0.3,v); real.push(v);
+  }
+  for(let i=0;i<M;i++){
+    const p=real[Math.max(0,i-1)];
+    tf.push(i? tf[i-1]*0.35+p*0.65 : p);
+    ga.push(i? ga[i-1]*0.7+p*0.3 : p);
+  }
+  function drawRegime(){
+    const dpr=devicePixelRatio||1, w=rc.clientWidth, h=rc.clientHeight;
+    rc.width=w*dpr; rc.height=h*dpr;
+    const c=rc.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,w,h);
+    const top=26,bot=h-6,max=Math.max(...real)*1.05, X=i=>i/(M-1)*w, Y=y=>bot-(y/max)*(bot-top);
+    const bands=[[10,45,'COVID crash'],[45,110,'Calm'],[110,M-1,'2022 rate hikes']];
+    bands.forEach(([a,b,l],k)=>{
+      if(k!==1){c.fillStyle=css('--amber-soft');c.fillRect(X(a),top-4,X(b)-X(a),bot-top+4);}
+      c.fillStyle=css('--muted');c.font='500 11px '+css('--mono');c.fillText(l.toUpperCase(),X(a)+6,top+8);
+    });
+    c.strokeStyle=css('--line');c.lineWidth=1;c.beginPath();c.moveTo(0,bot+.5);c.lineTo(w,bot+.5);c.stroke();
+    const line=(arr,col,wd,dash)=>{c.beginPath();arr.forEach((y,i)=>i?c.lineTo(X(i),Y(y)):c.moveTo(X(i),Y(y)));c.strokeStyle=col;c.lineWidth=wd;c.setLineDash(dash||[]);c.lineJoin='round';c.stroke();c.setLineDash([]);};
+    line(real,css('--muted'),1.2);
+    line(ga,css('--accent'),1.8,[5,4]);
+    line(tf,css('--amber'),2.2);
+  }
+
+  // agents animation
+  const items=[...document.querySelectorAll('#agents li')];
+  function runAgents(){items.forEach((li,i)=>setTimeout(()=>li.dataset.s=li.dataset.to,reduce?0:500+i*260));}
+  if(reduce||!('IntersectionObserver' in window))runAgents();
+  else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){runAgents();io.disconnect();}},{threshold:.3});io.observe(document.getElementById('agents'));setTimeout(()=>{items.forEach(li=>li.dataset.s=li.dataset.to)},6000);}
+
+  function redraw(){drawTape();drawRegime();}
+  drawRegime();
+  addEventListener('resize',redraw);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+  new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts)document.fonts.ready.then(redraw);
+})();
+</script>
+
+</body>
+</html>
